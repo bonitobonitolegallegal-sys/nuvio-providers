@@ -319,10 +319,6 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
     const uiToken = getUiToken();
     const ossGroup = getOssGroup();
     const apiBase = getApiBase();
-    
-    console.log("[ShowBox] Runtime:", typeof global, typeof window);
-console.log("[ShowBox] Token available:", !!uiToken);
-console.log("[ShowBox] Token length:", uiToken ? uiToken.length : 0);
     if (!uiToken) {
       console.error("[ShowBox] No UI token (cookie) found in settings. Go to Scraper Settings to configure.");
       return [];
@@ -356,7 +352,7 @@ console.log("[ShowBox] Token length:", uiToken ? uiToken.length : 0);
       } catch (e) {
         console.log(`[ShowBox] Proxy server lookup failed/offline: ${e.message}`);
       }
-      if (showboxId && streams.length === 0) {
+      if (showboxId) {
         console.log(`[ShowBox] Resolving direct streams using in-built FebBox share extractor for ShowBox ID: ${showboxId}`);
         const directStreams = yield extractFebBoxShare(showboxId, mediaType, seasonNum, episodeNum, uiToken);
         if (directStreams.length > 0) {
