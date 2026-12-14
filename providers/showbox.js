@@ -356,7 +356,7 @@ console.log("[ShowBox] Token length:", uiToken ? uiToken.length : 0);
       } catch (e) {
         console.log(`[ShowBox] Proxy server lookup failed/offline: ${e.message}`);
       }
-      if (showboxId) {
+      if (showboxId && streams.length === 0) {
         console.log(`[ShowBox] Resolving direct streams using in-built FebBox share extractor for ShowBox ID: ${showboxId}`);
         const directStreams = yield extractFebBoxShare(showboxId, mediaType, seasonNum, episodeNum, uiToken);
         if (directStreams.length > 0) {
