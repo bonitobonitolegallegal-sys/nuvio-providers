@@ -324,7 +324,7 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
       return [];
     }
     try {
-      const mediaInfo = yield getTMDBDetails(tmdbId, mediaType);
+      const mediaInfo = { title: "", year: null };
       let proxyUrl;
       if (mediaType === "tv" && seasonNum && episodeNum) {
         if (ossGroup) {
