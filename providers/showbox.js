@@ -324,8 +324,9 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
       return [];
     }
     try {
-      const mediaInfo = yield getTMDBDetails(tmdbId, mediaType);
-      let proxyUrl;
+      const mediaInfoPromise = getTMDBDetails(tmdbId, mediaType);
+      
+let proxyUrl;
       if (mediaType === "tv" && seasonNum && episodeNum) {
         if (ossGroup) {
           proxyUrl = `${apiBase}/tv/${tmdbId}/oss=${ossGroup}/${seasonNum}/${episodeNum}?cookie=${encodeURIComponent(uiToken)}`;
@@ -339,7 +340,10 @@ function getStreams(tmdbId, mediaType = "movie", seasonNum = null, episodeNum = 
       let showboxId = null;
       let streams = [];
       try {
-        const response = yield fetch(proxyUrl, { headers: WORKING_HEADERS });
+        const [response, mediaInfo] = yield Promise.all([
+  fetch(proxyUrl, { headers: WORKING_HEADERS }),
+  mediaInfoPromise
+]);
         if (response.ok) {
           const data = yield response.json();
           streams = processShowBoxResponse(data, mediaInfo, mediaType, seasonNum, episodeNum);
